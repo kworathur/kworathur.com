@@ -23,7 +23,7 @@ The selective state update found in Mamba is a recurrence that uses the previous
 
 ## TPU v5e roofline model
 
-The code for a mamba block is designed to efficiently use a GPU's memory hierarchy, so I was curious to see how the performance gains would transfer to TPUs. Before trying to port the CUDA kernels to JAX, I first wanted to see how much performance I could get out of a simple for loop. I tried four main configurations:
+The code for a mamba block is designed to efficiently use a GPU's memory hierarchy, so I was curious to see how the performance gains would transfer to TPUs. Before trying to port the CUDA kernels to JAX, I first wanted to see how much performance I could get out of a simple for loop. I tried four different configurations:
 
 ![Trying out different loop optimizations before parallelizing the state updates](./mamba_tpu_roofiline_plot.png)
 
