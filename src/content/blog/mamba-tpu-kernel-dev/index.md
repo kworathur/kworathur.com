@@ -33,7 +33,7 @@ My first instinct was to initialize a mamba block and a batch of 32 sequences, w
 
 This proved to be quite costly, as the loop read the hidden state on each iteration, firing off a large number of device-memory transfers. Approach #1 left the device idle 99% of the time (embarrassing), so I didn't include it in the roofline model above.
 
-On the second try, I moved the for-loop to inside the `forward()` method of the original `torch.nn` module for a mamba block. My reasoning was that moving the loop inside the forward pass would avoid the unneccessary reads of hidden state from before, and that TorchInductor (PyTorch's compiler) would find the loop in the forward pass and magically apply its own optimizations. This approach certainly performed a lot better, denoted as attempt-1 in the roofline above.
+On the second try, I moved the for-loop to inside the `forward()` method of the original `torch.nn` module for a mamba block. My reasoning was that moving the loop inside the forward pass would avoid the unnecessary reads of hidden state from before, and that TorchInductor (PyTorch's compiler) would find the loop in the forward pass and magically apply its own optimizations. This approach certainly performed a lot better, denoted as attempt-1 in the roofline above.
 
 ## References
 
