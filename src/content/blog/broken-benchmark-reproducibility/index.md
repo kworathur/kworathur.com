@@ -116,17 +116,10 @@ git log --oneline --pretty=fuller --all | grep 'Keshav' | wc -l
       53
 ```
 
-Rather than check all of these commits one by one, I chose to use `git bisect`. This command essentially reduces my O(N) search for a breaking change to O(log_2(N)), where N is the number of commits to inspect. 
+Rather than check all of these commits one by one, I chose to use `git bisect`. This command essentially reduces my O(N) search for a breaking change to O(log_2(N)), where N is the number of commits to inspect. `git bisect` was able to point me to the commit that broke my benchmark:
 
-When I ran `git bisect start`, I was prompted to give a reference to a known "bad" commit — a version of the codebase where I *couldn't* reproduce my results. Next, I was prompted to give a known "good" commit — a version of the codebase where I *could* reproduce my results:
-
-The process of using `git bisect` to find the breaking change in my code looked something like this:
-
-* I would let git bisect pick a commit roughly in the middle of the commit range
-* I would compile the search service binaries, run my experiments, and spot-check the power results.
-* I would mark the commit good or bad with `git bisect good` or `git bisect bad`, then let bisect pick the next candidate, filtering out roughly half of all remaining commits on each pass.
-
-Finally, `git bisect` was able to point me to the commit that broke my benchmark:
+*
+*
 
 ```text
 first bad commit: c712651cda3c39bf4464ad46e076e0dce73cbc73
@@ -162,4 +155,4 @@ The result was **out-of-sync binaries** across the three servers, which made pow
 
 ![Final Results - Latency](reproducible_latency.png)
 
-The sum of all three debugging experiments helped show me the flaw in my initial measurements.  Once I controlled for task placement, caching, and binary mismatch, the original power savings from frequency-limiting **largely disappeared** (see power plot above). Both governors still converge in latency at high load (see latency plot above). Just like that, the 'big if true' result disappeared, so our search for energy-efficient datacenter algorithms goes back to square one (for now).
+After reconciling the binary mis-match, both frequency settings converge in power consumption at high load, as they do with respect to latency.
