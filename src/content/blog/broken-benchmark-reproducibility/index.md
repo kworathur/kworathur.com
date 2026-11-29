@@ -5,6 +5,7 @@ description: Chasing datacenter energy savings that seemed too good to be true
 type: blog
 tags:
   - distributed-systems
+featuredImage: jaeger-icon-reverse-color.svg
 ---
 For a few weeks this spring, I thought my team had uncovered a way to make datacenters more energy efficient. Spoiler: we hadn't. This post is a story of how I tried (and failed) to reproduce our initial results, with some tips for building more robust benchmarks.
 
