@@ -118,8 +118,7 @@ git log --oneline --pretty=fuller --all | grep 'Keshav' | wc -l
 
 Rather than check all of these commits one by one, I chose to use `git bisect`. This command essentially reduces my O(N) search for a breaking change to O(log_2(N)), where N is the number of commits to inspect. `git bisect` was able to point me to the commit that broke my benchmark:
 
-*
-*
+
 
 ```text
 first bad commit: c712651cda3c39bf4464ad46e076e0dce73cbc73
