@@ -236,11 +236,23 @@ p {
     gap: 0.25rem;
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem 0 1rem;
+    padding: 1.5rem 0;
 
     @media (width >= 640px) {
       flex-direction: row-reverse;
       padding: 1rem 0;
+    }
+  }
+
+  .footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    justify-content: center;
+
+    @media (width >= 640px) {
+      justify-content: flex-start;
     }
   }
 
@@ -256,8 +268,6 @@ p {
 
 .ai-note {
   position: relative;
-  width: fit-content;
-  margin: 0 auto 1.5rem;
   font-size: 0.75rem;
   text-align: center;
 }

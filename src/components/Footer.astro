@@ -9,15 +9,22 @@ const aiNote =
 <footer class="site-footer">
   <div class="footer-row">
     <SocialLinks />
-    <a class="credits" href={repoUrl} target="_blank" rel="noopener noreferrer">
-      Steal this post ➜ CC BY 4.0 · Code MIT
-    </a>
-  </div>
-  <div class="ai-note">
-    <button type="button" class="ai-link" aria-describedby="ai-tooltip"
-      >Is this AI?</button
-    >
-    <span id="ai-tooltip" role="tooltip" class="ai-tooltip">{aiNote}</span>
+    <div class="footer-info">
+      <a
+        class="credits"
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Steal this post ➜ CC BY 4.0 · Code MIT
+      </a>
+      <div class="ai-note">
+        <button type="button" class="ai-link" aria-describedby="ai-tooltip"
+          >Is this AI?</button
+        >
+        <span id="ai-tooltip" role="tooltip" class="ai-tooltip">{aiNote}</span>
+      </div>
+    </div>
   </div>
 </footer>
 
