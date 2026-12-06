@@ -1,3 +1,47 @@
+---
+import SocialLinks from './SocialLinks.astro';
+
+const repoUrl = 'https://github.com/kworathur/kworathur.com';
+const aiNote =
+  'Generative AI was used to create the website code, but will never be used to create any writing or figures on this website.';
+---
+
 <footer class="site-footer">
-  <p>© Keshav Worathur {new Date().getFullYear()}</p>
+  <div class="footer-row">
+    <SocialLinks />
+    <div class="footer-info">
+      <a
+        class="credits"
+        href={repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        CC BY 4.0 · Code MIT
+      </a>
+      <div class="ai-note">
+        <button type="button" class="ai-link" aria-describedby="ai-tooltip"
+          >Is this AI?</button
+        >
+        <span id="ai-tooltip" role="tooltip" class="ai-tooltip">{aiNote}</span>
+      </div>
+    </div>
+  </div>
 </footer>
+
+<script>
+  const note = document.querySelector<HTMLElement>('.ai-note');
+  const button = note?.querySelector<HTMLButtonElement>('.ai-link');
+
+  // Touch screens have no hover, so a tap toggles the tooltip.
+  button?.addEventListener('click', () => {
+    note?.toggleAttribute('data-open');
+  });
+  document.addEventListener('click', (event) => {
+    if (note && !note.contains(event.target as Node)) {
+      note.removeAttribute('data-open');
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') note?.removeAttribute('data-open');
+  });
+</script>

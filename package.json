@@ -1,6 +1,7 @@
 {
   "name": "kworathur.com",
   "version": "2.0.0",
+  "license": "(MIT AND CC-BY-4.0)",
   "private": true,
   "description": "Keshav Worathur's minimalist blog",
   "keywords": [
@@ -19,8 +20,6 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource/ubuntu-mono": "^5.3.0",
     "astro": "^5.0.0",
     "katex": "^0.16.47",
     "rehype-external-links": "^3.0.0",

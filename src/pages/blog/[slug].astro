@@ -29,9 +29,11 @@ const { post } = Astro.props as { post: Post };
             })
           }
         </time>
+        <span aria-hidden="true">•</span>
+        <span>{post.readingMinutes} min read</span>
       </p>
     </header>
     <PostBody Content={post.Content} />
   </article>
-  <p class="back"><a href="/">← All posts</a></p>
+  <p class="back"><a class="link-dashed" href="/">← All posts</a></p>
 </BaseLayout>

@@ -9,7 +9,8 @@ export interface Post {
   /** ISO date (YYYY-MM-DD) */
   date: string;
   description: string;
-  tags: string[];
+  /** Estimated minutes to read the post. */
+  readingMinutes: number;
   /** Cover image uploaded in the CMS, if any. */
   cover?: ImageMetadata;
   Content: Content;
@@ -24,6 +25,21 @@ function entrySlug(id: string): string {
   return id.replace(/\/index(\.md)?$/, '').replace(/\.md$/, '');
 }
 
+const WORDS_PER_MINUTE = 200;
+
+/** Estimates reading time from markdown, ignoring code, math, images and URLs. */
+export function readingMinutes(markdown = ''): number {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ')
+    .replace(/\{\{<[\s\S]*?>\}\}/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ');
+  const words = text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)?.length ?? 0;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
+}
+
 /** Published posts, newest first. Archived posts are left out. */
 export async function getPosts(): Promise<Post[]> {
   const entries = await getCollection('blog', ({ data }) => !data.archived);
@@ -35,7 +51,7 @@ export async function getPosts(): Promise<Post[]> {
         title: entry.data.title,
         date: entry.data.date,
         description: entry.data.description,
-        tags: entry.data.tags ?? [],
+        readingMinutes: readingMinutes(entry.body),
         cover: entry.data.featuredImage,
         Content,
       };
