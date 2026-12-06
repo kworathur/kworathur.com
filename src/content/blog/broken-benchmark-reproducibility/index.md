@@ -3,6 +3,7 @@ title: Chasing datacenter energy savings that seemed too good to be true
 date: 2026-05-04
 description: Chasing datacenter energy savings that seemed too good to be true
 type: blog
+archived: true
 tags:
   - distributed-systems
 featuredImage: jaeger_cover_image.drawio-1-.png

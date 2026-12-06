@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { socialLinks } from '../lib/links';
+---
+
+<ul class="icon-links">
+  {
+    socialLinks.map((link) => {
+      const external = link.href.startsWith('http');
+      return (
+        <li>
+          <a
+            class="icon-link"
+            href={link.href}
+            title={link.title}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener noreferrer' : undefined}
+          >
+            <Icon name={link.icon} />
+            <span class="sr-only">{link.title}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
