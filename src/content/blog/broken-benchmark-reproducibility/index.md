@@ -3,10 +3,10 @@ title: Chasing datacenter energy savings that seemed too good to be true
 date: 2026-05-04
 description: Chasing datacenter energy savings that seemed too good to be true
 type: blog
-archived: true
 tags:
   - distributed-systems
 featuredImage: jaeger_cover_image.drawio-1-.png
+archived: true
 ---
 For a few weeks this spring, I thought my team had uncovered a way to make datacenters more energy efficient. Spoiler: we hadn't. This post is a story of how I tried (and failed) to reproduce our initial results, with some tips for building more robust benchmarks.
 
@@ -22,9 +22,9 @@ My job was to simulate thousands of users concurrently searching for hotels onli
 
 The figure above shows two plots: latency on the left, power consumption on the right, as we increase the number of queries per second (QPS). In the latency plot, solid lines represent median latency while dashed lines represent p99 latency (i.e. the latency that 99% of requests come in under). In both plots, the blue and orange lines represent different *frequency governors*. These frequency governors act similar to a speed limiter in a car: they intentionally limit the CPU clock rate (or top speed) to optimize for power utilization (or fuel economy/safety).
 
-In the power plot, we can see the `schedutil` governor (blue line) uses consistently less power than the `performance` governor (orange line). Meanwhile, the latency plot shows that `schedutil` matches `performance` in terms of latency as we increase the QPS. `schedutil` dynamically adjusts clock rate based on demand; `performance` pins it at maximum. This made the result feasible, but nonetheless surprising, since earlier experiments hadn't shown such a clear power gap between the two. Intuitively, `schedutil` should have pushed the clock rate near maximum at high load to close the power gap, which was not the case here.  
+In the power plot, we can see the `schedutil` governor (blue line) uses consistently less power than the `performance` governor (orange line). Meanwhile, the latency plot shows that `schedutil` matches `performance` in terms of latency as we increase the QPS. This made the result feasible, but nonetheless surprising, since earlier experiments hadn't shown such a clear power gap between the two.
 
-If this result held up, it would mean **real power savings** for some production workloads without any modifications to an application's code. The best part is we don't have to sacrifice *p99 latency*, a metric datacenter operators tend to care about most, because it captures the worst experience most users will have. Admittedly, I didn't recognize the impact of this discovery at the time — but our professor did!
+If this result held up, it would mean **real power savings** for some production workloads without any modifications to an application's code. The best part is we don't have to sacrifice *p99 latency*, a metric datacenter operators tend to care about most. Admittedly, I didn't recognize the impact of this discovery at the time — but our professor did!
 
 # Debugging My Experiments
 
@@ -75,7 +75,7 @@ Re-running my experiments without any changes, I found that power measurements v
 
 So which of these conclusions should we trust? Prior to starting my experiments, I wrote some custom scripts to deploy the search service without docker containers, in order to push the server with the highest QPS possible. I revisited the scripts I wrote earlier and noticed a subtle flaw: the placement of tasks on the server was left entirely up to the OS scheduler.
 
-The OS scheduler — the kernel component that decides which task runs on which core — is generally good at spreading tasks across a CPU's cores to minimize resource conflicts. Sometimes, however, it may schedule sub-optimally, placing two compute-bound tasks on the same core while others remain idle. I chose to **pin processes to run on separate cores**, preventing such collisions and making my experimental results more deterministic.
+The OS scheduler is generally good at spreading tasks across a CPU's cores to minimize resource conflicts. Sometimes, however, it may schedule sub-optimally, placing two compute-bound tasks on the same core while others remain idle. I chose to **pin processes to run on separate cores**, preventing such collisions and making my experimental results more deterministic.
 
 To do this, I used the `taskset` utility to set affinity of processes to cores. `taskset` lets you specify a list of cores a process should run on, which let me fix the application's cache to run on a core separate from all other processes. I did this specifically because the cache is a shared dependency of all requests, and giving it its own core to run on avoids spikes in power/latency measurements from the cache randomly being de-scheduled.
 
@@ -147,7 +147,7 @@ This change converted a full scan of the hotel rates database into a more precis
 
 Based on this investigation, I could start to piece together what happened to produce a gap in power usage between `schedutil` and `performance`. Since I was using three pairs of machines to conduct my experiments, I committed and pushed this change on one server, but my orchestration scripts failed to propagate the change to the other two servers.
 
-The result was **out-of-sync binaries** across the three servers, which made power usage appear higher on one server than the others, despite identical hardware specs and experimental parameters. Ensuring that binaries were built from the same application code confirmed my results from the previous two debugging experiments, showing that `schedutil` and `performance` governors converged in their power utilization at high load.
+This resulted in **out-of-sync binaries** across the three servers, which made power usage appear higher on one server than the others, despite identical hardware specs and experimental parameters. Ensuring that binaries were built from the same application code confirmed my results from the previous two debugging experiments, showing that `schedutil` and `performance` governors converged in their power utilization at high load.
 
 ## Conclusion
 
