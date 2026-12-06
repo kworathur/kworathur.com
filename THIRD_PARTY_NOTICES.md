@@ -3,8 +3,9 @@
 The design of this site adapts the layout and typography of
 [noeflandre.com](https://github.com/NoeFlandre/personal_website). The color
 palette comes from [winteriscoming.nvim](https://github.com/bytebeast/winteriscoming.nvim),
-a port of John Papa's "Winter is Coming" theme. Both projects use the MIT
-license.
+a port of John Papa's "Winter is Coming" theme. The link icons are
+[Tabler Icons](https://github.com/tabler/tabler-icons), the same set that
+noeflandre.com uses. All of these use the MIT license.
 
 ## personal_website (Noé Flandre)
 
@@ -15,6 +16,10 @@ Copyright (c) 2026 Noe Flandre
 Copyright (c) 2026 winteriscoming.nvim contributors
 
 Original "Winter is Coming" color theme Copyright (c) John Papa
+
+## Tabler Icons
+
+Copyright (c) 2020-2024 Paweł Kuna
 
 ## MIT License
 
