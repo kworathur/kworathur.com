@@ -29,7 +29,7 @@ export const socialLinks: SocialLink[] = [
   {
     label: 'Email',
     title: 'Email Keshav Worathur',
-    href: 'mailto:kworathur3@gatech.edu',
+    href: 'mailto:keshavworathur@gmail.com',
     icon: 'email',
   },
 ];
