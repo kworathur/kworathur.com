@@ -1,4 +1,4 @@
-export type IconName = 'resume' | 'github' | 'linkedin' | 'email';
+export type IconName = 'resume' | 'github' | 'linkedin' | 'devpost' | 'email';
 
 export interface SocialLink {
   label: string;
@@ -25,6 +25,12 @@ export const socialLinks: SocialLink[] = [
     title: 'Keshav Worathur on LinkedIn',
     href: 'https://linkedin.com/in/kworathur',
     icon: 'linkedin',
+  },
+  {
+    label: 'Devpost',
+    title: 'Keshav Worathur on Devpost',
+    href: 'https://devpost.com/kworathur',
+    icon: 'devpost',
   },
   {
     label: 'Email',
