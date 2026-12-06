@@ -1,11 +1,17 @@
 # Third-party notices
 
 The design of this site adapts the layout and typography of
-[noeflandre.com](https://github.com/NoeFlandre/personal_website). The color
+[noeflandre.com](https://github.com/NoeFlandre/personal_website). That site is
+forked from Peter Steinberger's [steipete.me](https://github.com/steipete/steipete.me),
+the original creator of the website this design comes from. The color
 palette comes from [winteriscoming.nvim](https://github.com/bytebeast/winteriscoming.nvim),
 a port of John Papa's "Winter is Coming" theme. The link icons are
 [Tabler Icons](https://github.com/tabler/tabler-icons), the same set that
 noeflandre.com uses. All of these use the MIT license.
+
+## steipete.me (Peter Steinberger)
+
+Copyright (c) 2025 Peter Steinberger
 
 ## personal_website (Noé Flandre)
 

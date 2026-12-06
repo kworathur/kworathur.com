@@ -136,3 +136,13 @@ To test locally, copy `.env.example` to `.env`, run `npm run build`, and look at
 | `npm run build`    | Build the site to `dist/` |
 | `npm run lint`     | Lint TypeScript and Astro |
 | `npm run lint:css` | Lint styles               |
+
+## Credits
+
+The design of this site comes from [Peter Steinberger](https://steipete.me)'s open source website ([steipete/steipete.me](https://github.com/steipete/steipete.me)), the original creator of this website's design. I adapted it from [Noé Flandre](https://noeflandre.com)'s fork of it ([NoeFlandre/personal_website](https://github.com/NoeFlandre/personal_website)). Many thanks to both for sharing their work.
+
+The colors come from [winteriscoming.nvim](https://github.com/bytebeast/winteriscoming.nvim), a port of John Papa's Winter is Coming theme. The link icons are [Tabler Icons](https://github.com/tabler/tabler-icons). `THIRD_PARTY_NOTICES.md` has the license notices.
+
+## License
+
+This repository is licensed under the [MIT License](LICENSE). Third-party parts keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`.
