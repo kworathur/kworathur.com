@@ -8,7 +8,6 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const MAX_TAGS = 3;
 
 // Posts without a cover image get a two-color gradient. The slug picks one
 // of the gradient pairs defined in global.scss, so a post keeps the same
@@ -41,11 +40,8 @@ const gradient = hash(post.slug) % GRADIENT_COUNT;
     <h3 class="card-title">{post.title}</h3>
     <div class="card-meta">
       <time datetime={post.date}>{formatDate(post.date)}</time>
-      {
-        post.tags
-          .slice(0, MAX_TAGS)
-          .map((tag) => <span class="chip">{tag}</span>)
-      }
+      <span aria-hidden="true">•</span>
+      <span>{post.readingMinutes} min read</span>
     </div>
   </div>
 </a>
