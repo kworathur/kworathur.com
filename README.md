@@ -145,4 +145,4 @@ The colors come from [winteriscoming.nvim](https://github.com/bytebeast/winteris
 
 ## License
 
-This repository is licensed under the [MIT License](LICENSE). Third-party parts keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`.
+The writing is licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). The code is licensed under the [MIT License](LICENSE). The footer says the same. Third-party parts keep their own licenses, listed in `THIRD_PARTY_NOTICES.md`.

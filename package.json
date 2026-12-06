@@ -1,7 +1,7 @@
 {
   "name": "kworathur.com",
   "version": "2.0.0",
-  "license": "MIT",
+  "license": "(MIT AND CC-BY-4.0)",
   "private": true,
   "description": "Keshav Worathur's minimalist blog",
   "keywords": [

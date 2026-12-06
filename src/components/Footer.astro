@@ -1,8 +1,7 @@
 ---
 import SocialLinks from './SocialLinks.astro';
 
-const designUrl = 'https://github.com/NoeFlandre/personal_website';
-const colorsUrl = 'https://github.com/bytebeast/winteriscoming.nvim';
+const repoUrl = 'https://github.com/kworathur/kworathur.com';
 const aiNote =
   'None of the text on this website has been created with generative AI, only the website code and styles';
 ---
@@ -10,19 +9,9 @@ const aiNote =
 <footer class="site-footer">
   <div class="footer-row">
     <SocialLinks />
-    <p class="credits">
-      Design: <a
-        class="link-dashed"
-        href={designUrl}
-        target="_blank"
-        rel="noopener noreferrer">Noé Flandre</a
-      > (MIT) · Colors: <a
-        class="link-dashed"
-        href={colorsUrl}
-        target="_blank"
-        rel="noopener noreferrer">Winter is Coming</a
-      > (MIT)
-    </p>
+    <a class="credits" href={repoUrl} target="_blank" rel="noopener noreferrer">
+      Steal this post ➜ CC BY 4.0 · Code MIT
+    </a>
   </div>
   <div class="ai-note">
     <button type="button" class="ai-link" aria-describedby="ai-tooltip"
