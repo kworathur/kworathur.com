@@ -20,6 +20,12 @@ npm run dev
 
 The site runs at `http://localhost:4321`.
 
+## Design
+
+The layout and typography follow [noeflandre.com](https://noeflandre.com): a system monospace font, a narrow column, a header with the site name and `Home` and `Now` links, and a footer with a credit line. The colors come from the `winteriscoming` Neovim theme. Light mode uses its light variant. Dark mode uses its default dark variant (blue). Code blocks use the theme's syntax colors.
+
+All colors are CSS variables at the top of `src/styles/global.scss`. The footer credits both sources, and `THIRD_PARTY_NOTICES.md` holds their MIT license notices. Keep both when you change the design.
+
 ## Content
 
 All content is markdown in the repository:
@@ -101,7 +107,7 @@ The CMS configuration is in `public/admin/config.yml`.
 
 By default, Netlify serves all assets from its own CDN. Set `PUBLIC_CDN_URL` (for example `https://cdn.kworathur.com`) to serve static assets from a CloudFront distribution instead. The build then uses the CDN address for:
 
-- Built CSS, fonts (Inter, Ubuntu Mono, Albertus), and optimized images (`/_astro/*`).
+- Built CSS, KaTeX math fonts, and optimized images (`/_astro/*`).
 - Images and files that posts reference as `/assets/...`. This includes files uploaded in the CMS.
 
 The CMS needs no change. It keeps saving site-relative paths such as `/assets/uploads/photo.png`. The editor preview works before a deploy ends. The build rewrites the paths to the CDN.

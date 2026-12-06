@@ -10,24 +10,20 @@ interface Props {
 const { post } = Astro.props;
 const MAX_TAGS = 3;
 
-// Posts without a cover image get a two-color gradient. The hues come from
-// the slug, so a post keeps the same gradient on every build.
+// Posts without a cover image get a two-color gradient. The slug picks one
+// of the gradient pairs defined in global.scss, so a post keeps the same
+// gradient on every build.
+const GRADIENT_COUNT = 8;
 function hash(value: string): number {
   let h = 0;
   for (const char of value) h = (h * 31 + char.charCodeAt(0)) >>> 0;
   return h;
 }
-const h = hash(post.slug);
-const hueA = h % 360;
-const hueB = (hueA + 40 + ((h >>> 9) % 50)) % 360;
+const gradient = hash(post.slug) % GRADIENT_COUNT;
 ---
 
 <a class="card" href={`/blog/${post.slug}`}>
-  <div
-    class="card-cover"
-    style={post.cover ? undefined : `--hue-a: ${hueA}; --hue-b: ${hueB};`}
-    data-gradient={post.cover ? undefined : ''}
-  >
+  <div class="card-cover" data-gradient={post.cover ? undefined : gradient}>
     {
       post.cover && (
         <Image

@@ -4,9 +4,15 @@ const isNow = path === '/now';
 ---
 
 <header class="site-header">
-  <a href="/" class="logo" aria-label="Keshav Worathur home">kW</a>
+  <a href="/" class="site-name">Keshav Worathur</a>
   <nav aria-label="Primary">
-    <a href="/" aria-current={path === '/' ? 'page' : undefined}>home</a>
-    <a href="/now" aria-current={isNow ? 'page' : undefined}>now</a>
+    <a
+      class="nav-link"
+      href="/"
+      aria-current={path === '/' ? 'page' : undefined}>Home</a
+    >
+    <a class="nav-link" href="/now" aria-current={isNow ? 'page' : undefined}
+      >Now</a
+    >
   </nav>
 </header>
