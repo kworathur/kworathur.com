@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Intro from '../components/Intro.astro';
-import PostGrid from '../components/PostGrid.astro';
+import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
@@ -9,5 +9,5 @@ const posts = await getPosts();
 
 <BaseLayout>
   <Intro />
-  <PostGrid posts={posts} />
+  <PostList posts={posts} />
 </BaseLayout>
