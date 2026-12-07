@@ -13,7 +13,7 @@ The transformer has become the de-facto building block of foundation models, whe
 
 One night, when I was debugging a memory allocation bug in vLLM affecting the Qwen family of open-weight models, I was surprised to find out that some blocks in these models use *constant* space for their inference state. Clearly, the open-source community was surprised too: vLLM at the time did not have a way to allocate physical memory for these special blocks independently of traditional attention-based blocks - the assumption that inference state grew linearly with sequence length was still very much entrenched within the system. 
 
-Can we build an accurate model entirely out of these memory-efficient building blocks, side-stepping the accuracy vs. latency tradeoff that comes with transformers? For now, that seems unlikely, but these blocks, known in the literature as **mamba** blocks, are here to stay. However, the rich toolkit developed for transformer inference optimization - KV cache compression, flash attention, and more - will not be readily applicable. So how can we perform efficient inference with these transformer alternatives?
+Can we build an accurate model entirely out of these memory-efficient building blocks, side-stepping the accuracy vs. latency tradeoff that comes with transformers? For now, that seems unlikely, but these blocks, known in the literature as **mamba** blocks, are here to stay. However, the rich toolkit developed for transformer inference optimization - KV cache compression, flash attention, and more - will not be readily applicable here. So how can we perform efficient inference with these transformer alternatives?
 
 ## What makes mamba's architecture different from the transformer?
 
@@ -23,7 +23,7 @@ The selective state update found in Mamba is a recurrence that uses the previous
 
 ## TPU v5e roofline model
 
-If you want to throw a mamba-based model at your ML problem of choice, you will probably be fine renting a GPU and running the official source code. But where's the fun in that? Open models and different accelerators like TPU and Trainium offer the chance to achieve **better performance** at lower cost or energy utilization. For this experiment, I am writing kernels to run mamba efficiently on TPU.
+If you want to throw a mamba-based model at your ML problem of choice, you will probably be fine renting a GPU and running the official source code. But where's the fun in that? Different accelerators like TPU and Trainium offer the chance to achieve **better performance** at lower cost or energy utilization. For this experiment, I am writing kernels to run mamba efficiently on TPU.
 
 Before trying to port CUDA kernels to JAX though, I wanted to see how much performance I could get out of a simple for loop that computes mamba's state updates sequentially.
 
@@ -34,6 +34,8 @@ My first instinct was to initialize a mamba block and a batch of 32 sequences, w
 This proved to be quite costly, as the loop read the hidden state on each iteration, firing off a large number of device-memory transfers. Approach #1 left the device idle 99% of the time (embarrassing), so I didn't include it in the roofline model above.
 
 On the second try, I moved the for-loop to inside the `forward()` method of the original `torch.nn` module for a mamba block. My reasoning was that moving the loop inside the forward pass would avoid the unnecessary reads of hidden state from before, and that TorchInductor (PyTorch's compiler) would find the loop in the forward pass and magically apply its own optimizations. This approach certainly performed a lot better, denoted as attempt-1 in the roofline model above.
+
+Until now, all performance gains have come from following best practices that can be found in the TorchTPU docs (e.g., reduce python logic in loops wherever possible). Things got interesting when I discovered the impact of data layout on the efficiency of my code, even for the small mamba block I was experimenting with.
 
 ## References
 
