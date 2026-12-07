@@ -1,7 +1,7 @@
 ---
 title: TPU kernel optimization for sequence models
 date: 2026-10-13
-description: "A venture into programming for alternative accelerators "
+description: Re-implementing CUDA kernels from scratch on TPU
 type: blog
 tags:
   - ml-systems
