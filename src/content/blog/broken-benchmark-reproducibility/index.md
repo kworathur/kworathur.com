@@ -6,7 +6,7 @@ type: blog
 tags:
   - distributed-systems
 featuredImage: jaeger_cover_image.drawio-1-.png
-archived: false
+archived: true
 ---
 For a few weeks this spring, I thought my team had uncovered a way to make datacenters more energy efficient. Spoiler: we hadn't. This post is a story of how I tried (and failed) to reproduce our initial results, with some tips for building more robust benchmarks.
 
@@ -118,8 +118,6 @@ git log --oneline --pretty=fuller --all | grep 'Keshav' | wc -l
 ```
 
 Rather than check all of these commits one by one, I chose to use `git bisect`. This command essentially reduces my O(N) search for a breaking change to O(log_2(N)), where N is the number of commits to inspect. `git bisect` was able to point me to the commit that broke my benchmark:
-
-
 
 ```text
 first bad commit: c712651cda3c39bf4464ad46e076e0dce73cbc73
