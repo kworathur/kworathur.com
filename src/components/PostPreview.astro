@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { formatDate } from '../lib/posts';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+
+// Posts without a cover image get a two-color gradient. The slug picks one
+// of the gradient pairs defined in global.scss, so a post keeps the same
+// gradient on every build.
+const GRADIENT_COUNT = 8;
+function hash(value: string): number {
+  let h = 0;
+  for (const char of value) h = (h * 31 + char.charCodeAt(0)) >>> 0;
+  return h;
+}
+const gradient = hash(post.slug) % GRADIENT_COUNT;
+---
+
+<a class="post-preview" href={`/blog/${post.slug}`}>
+  <h3 class="post-title">{post.title}</h3>
+  <div class="post-meta">
+    <time datetime={post.date}>{formatDate(post.date)}</time>
+    <span aria-hidden="true">•</span>
+    <span>{post.readingMinutes} min read</span>
+  </div>
+  <div class="post-body">
+    <div class="post-thumb" data-gradient={post.cover ? undefined : gradient}>
+      {
+        post.cover && (
+          <Image
+            src={post.cover}
+            alt=""
+            width={320}
+            widths={[160, 320]}
+            sizes="140px"
+            loading="lazy"
+          />
+        )
+      }
+    </div>
+    {post.description && <p class="post-description">{post.description}</p>}
+  </div>
+</a>

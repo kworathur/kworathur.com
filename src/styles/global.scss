@@ -94,6 +94,11 @@
 
 html {
   scroll-behavior: smooth;
+
+  /* iOS Safari ignores the unprefixed property and inflates text in landscape. */
+
+  /* stylelint-disable-next-line property-no-vendor-prefix */
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   font-size: 16px;
 }
@@ -306,6 +311,19 @@ p {
   pointer-events: none;
   transform: translateX(-50%);
   transition: opacity 0.15s ease;
+
+  // On a phone the link is not centered, so show the note as a bar at the
+  // bottom of the screen. This also keeps the hidden tooltip from widening
+  // the page.
+  @media (width < 640px) {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
 }
 
 .ai-note:hover .ai-tooltip,
@@ -392,30 +410,70 @@ p {
   font-size: 1.5rem;
 }
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
-  gap: 1rem;
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.post-item {
+  margin: 2rem 0;
+}
+
+.post-item:first-child {
+  margin-top: 0;
+}
+
+.post-preview {
+  display: block;
   color: inherit;
-  border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  transition: border-color 0.15s ease;
-
-  &:hover {
-    border-color: var(--accent);
-  }
 }
 
-.card-cover {
+.post-preview:hover {
+  color: inherit;
+}
+
+.post-title {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.post-preview:hover .post-title {
+  text-decoration: underline dashed;
+  text-underline-offset: 0.25rem;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.post-body {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.post-thumb {
+  display: none;
+  flex-shrink: 0;
+  width: 8.75rem;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+
+  @media (width >= 640px) {
+    display: block;
+  }
 
   &[data-gradient] {
     --from: var(--c-blue);
@@ -471,40 +529,10 @@ p {
   }
 }
 
-.card-body {
-  display: flex;
+.post-description {
   flex: 1;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.8rem 0.9rem 0.9rem;
-}
-
-.card-title {
   margin: 0;
-  color: var(--accent);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.card:hover .card-title {
-  text-decoration: underline dashed;
-  text-underline-offset: 0.25rem;
-}
-
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: auto;
-
-  time,
-  span {
-    color: var(--muted);
-    font-size: 0.8rem;
-    font-style: italic;
-  }
+  opacity: 0.8;
 }
 
 .meta {

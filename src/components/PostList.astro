@@ -1,5 +1,5 @@
 ---
-import PostCard from './PostCard.astro';
+import PostPreview from './PostPreview.astro';
 import { groupByYear } from '../lib/posts';
 import type { Post } from '../lib/posts';
 
@@ -17,11 +17,13 @@ const groups = groupByYear(Astro.props.posts);
         {year}
       </h2>
       <hr />
-      <div class="card-grid">
+      <ul class="post-list">
         {posts.map((post) => (
-          <PostCard post={post} />
+          <li class="post-item">
+            <PostPreview post={post} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   ))
 }
