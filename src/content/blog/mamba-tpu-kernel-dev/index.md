@@ -1,7 +1,8 @@
 ---
 title: TPU kernel optimization for sequence models
 date: 2026-10-13
-description: Re-implementing CUDA kernels from scratch on TPU
+description: Re-implementing CUDA kernels for structured state space models from
+  scratch on TPU
 type: blog
 tags:
   - ml-systems
