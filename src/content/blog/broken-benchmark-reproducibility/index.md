@@ -6,7 +6,7 @@ type: blog
 tags:
   - distributed-systems
 featuredImage: jaeger_cover_image.drawio-1-.png
-archived: true
+archived: false
 ---
 For a few weeks this spring, I thought my team had uncovered a way to make datacenters more energy efficient. Spoiler: we hadn't. This post is a story of how I tried (and failed) to reproduce our initial results, with some tips for building more robust benchmarks.
 
