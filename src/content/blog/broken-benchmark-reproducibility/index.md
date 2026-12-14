@@ -1,7 +1,7 @@
 ---
 title: Chasing datacenter energy savings that seemed too good to be true
 date: 2026-05-04
-description: Chasing datacenter energy savings that seemed too good to be true
+description: Debugging Go microservices with Jaeger, Powerstat, and wrk2
 type: blog
 tags:
   - distributed-systems
